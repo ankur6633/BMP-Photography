@@ -1,4 +1,5 @@
-'use client';
+"use client";
+import Image from 'next/image';
 
 import Link from 'next/link';
 import { Camera, Award, Users, Heart, Star, ArrowRight, Instagram, Facebook, Twitter } from 'lucide-react';
@@ -88,10 +89,12 @@ export default function AboutPage() {
             
             <div className="relative">
               <div className="aspect-square rounded-2xl overflow-hidden shadow-2xl">
-                <img
+                <Image
                   src="https://picsum.photos/600/600?random=301"
                   alt="Our Photography Story"
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                  className="object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.style.display = 'none';
@@ -202,10 +205,12 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <div className="group text-center bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
               <div className="w-32 h-32 rounded-full overflow-hidden mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                <img 
+                <Image 
                   src="https://picsum.photos/200/200?random=201" 
                   alt="Benjamin Miller"
-                  className="w-full h-full object-cover"
+                  width={200}
+                  height={200}
+                  className="object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.style.display = 'none';
@@ -238,10 +243,12 @@ export default function AboutPage() {
 
             <div className="group text-center bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
               <div className="w-32 h-32 rounded-full overflow-hidden mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                <img 
+                <Image 
                   src="https://picsum.photos/200/200?random=202" 
                   alt="Maria Rodriguez"
-                  className="w-full h-full object-cover"
+                  width={200}
+                  height={200}
+                  className="object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.style.display = 'none';
@@ -274,10 +281,12 @@ export default function AboutPage() {
 
             <div className="group text-center bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
               <div className="w-32 h-32 rounded-full overflow-hidden mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                <img 
+                <Image 
                   src="https://picsum.photos/200/200?random=203" 
                   alt="Peter Chen"
-                  className="w-full h-full object-cover"
+                  width={200}
+                  height={200}
+                  className="object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.style.display = 'none';

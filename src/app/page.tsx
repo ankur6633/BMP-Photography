@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Camera, ArrowRight, Star, Play, Award, Users, Heart } from 'lucide-react';
+import Image from 'next/image';
 
 export default function Home() {
   return (
@@ -228,10 +229,12 @@ export default function Home() {
                 &quot;Absolutely incredible work! The team captured our wedding day perfectly. Every moment, every emotion, every detail was beautifully preserved. We couldn&apos;t be happier with the results.&quot;
               </blockquote>
               <div className="flex items-center">
-                <img 
+                <Image 
                   src="https://picsum.photos/100/100?random=101" 
                   alt="Sarah & John"
-                  className="w-12 h-12 rounded-full object-cover mr-4"
+                  width={48}
+                  height={48}
+                  className="rounded-full object-cover mr-4"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.style.display = 'none';
@@ -259,10 +262,12 @@ export default function Home() {
                 &quot;Professional, creative, and so easy to work with! Our family portraits turned out better than we ever imagined. The kids actually enjoyed the session!&quot;
               </blockquote>
               <div className="flex items-center">
-                <img 
+                <Image 
                   src="https://picsum.photos/100/100?random=102" 
                   alt="The Johnson Family"
-                  className="w-12 h-12 rounded-full object-cover mr-4"
+                  width={48}
+                  height={48}
+                  className="rounded-full object-cover mr-4"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.style.display = 'none';
@@ -290,10 +295,12 @@ export default function Home() {
                 &quot;Outstanding commercial photography that elevated our brand. The attention to detail and creative vision helped us stand out in the market. Highly recommended!&quot;
               </blockquote>
               <div className="flex items-center">
-                <img 
+                <Image 
                   src="https://picsum.photos/100/100?random=103" 
                   alt="Mike Chen"
-                  className="w-12 h-12 rounded-full object-cover mr-4"
+                  width={48}
+                  height={48}
+                  className="rounded-full object-cover mr-4"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.style.display = 'none';

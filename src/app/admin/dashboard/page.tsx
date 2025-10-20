@@ -98,7 +98,7 @@ export default function AdminDashboard() {
             <div className="flex items-center space-x-4">
               <div className="text-right">
                 <p className="text-sm text-gray-500">Last updated</p>
-                <p className="text-sm font-semibold text-gray-900">{new Date().toLocaleDateString()}</p>
+                <p className="text-sm font-semibold text-gray-900" suppressHydrationWarning>{new Date().toLocaleDateString()}</p>
               </div>
               <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center">
                 <span className="text-white font-bold text-lg">A</span>
@@ -164,7 +164,7 @@ export default function AdminDashboard() {
                       {booking.service}
                     </td>
                     <td className="px-8 py-4 whitespace-nowrap text-sm text-gray-500">
-                      {new Date(booking.date).toLocaleDateString()}
+                      {booking.date}
                     </td>
                     <td className="px-8 py-4 whitespace-nowrap">
                       <span className={`inline-flex px-3 py-1 text-xs font-semibold rounded-full ${

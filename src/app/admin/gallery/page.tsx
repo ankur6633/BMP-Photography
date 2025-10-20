@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Camera, Plus, Edit, Trash2, Upload, Search, Grid, List, Eye, Download } from 'lucide-react';
+import Image from 'next/image';
 
 export default function AdminGalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -173,10 +174,14 @@ export default function AdminGalleryPage() {
                   <div className={`relative overflow-hidden ${
                     viewMode === 'list' ? 'w-32 h-24' : 'aspect-square'
                   }`}>
-                    <img
+                    <Image
                       src={photo.url}
                       alt={photo.title}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                      fill={viewMode !== 'list'}
+                      width={viewMode === 'list' ? 128 : undefined}
+                      height={viewMode === 'list' ? 96 : undefined}
+                      className="object-cover transition-transform duration-300 group-hover:scale-110"
+                      sizes={viewMode === 'list' ? '128px' : '(max-width: 768px) 100vw, (max-width: 1200px) 25vw, 300px'}
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
                         target.style.display = 'none';

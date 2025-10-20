@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { MessageSquare, Star, CheckCircle, XCircle, Clock, Search, Eye, Edit, Trash2, Plus, ThumbsUp, ThumbsDown } from 'lucide-react';
+import Image from 'next/image';
 
 export default function AdminTestimonialsPage() {
   const [selectedStatus, setSelectedStatus] = useState('all');
@@ -250,10 +251,12 @@ export default function AdminTestimonialsPage() {
             <div className="flex items-start justify-between mb-6">
               <div className="flex items-center">
                 <div className="w-12 h-12 rounded-full overflow-hidden mr-4">
-                  <img
+                  <Image
                     src={`https://picsum.photos/100/100?random=${testimonial.id + 400}`}
                     alt={testimonial.clientName}
-                    className="w-full h-full object-cover"
+                    width={100}
+                    height={100}
+                    className="object-cover"
                     onError={(e) => {
                       const target = e.target as HTMLImageElement;
                       target.style.display = 'none';
