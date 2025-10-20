@@ -9,7 +9,7 @@ interface DashboardStats {
   pendingBookings: number;
   totalTestimonials: number;
   recentBookings: Array<{
-    id: string;
+    id: number;
     name: string;
     service: string;
     date: string;
