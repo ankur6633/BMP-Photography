@@ -71,7 +71,7 @@ export default function Contact() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white overflow-hidden">
+      <section className="relative min-h-[60vh] flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-purple-900 dark:to-slate-900 text-gray-900 dark:text-white overflow-hidden">
         {/* Animated Background */}
         <div className="absolute inset-0">
           <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-yellow-500/20 rounded-full blur-3xl animate-pulse"></div>
@@ -139,8 +139,8 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="text-xl font-bold text-gray-900 mb-2">Email</h3>
-                      <p className="text-gray-600 mb-1">info@bmpphotography.com</p>
-                      <p className="text-gray-600">bookings@bmpphotography.com</p>
+                      <p className="text-gray-600 mb-1">s9.subo@gmail.com</p>
+                      <p className="text-gray-600">sstm476@gmail.com</p>
                     </div>
                   </div>
                 </div>
@@ -152,7 +152,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="text-xl font-bold text-gray-900 mb-2">Phone</h3>
-                      <p className="text-gray-600 mb-1">+1 (555) 123-4567</p>
+                      <p className="text-gray-600 mb-1">+91 (748) 8770476</p>
                       <p className="text-gray-600">Available 9 AM - 6 PM</p>
                     </div>
                   </div>
@@ -165,8 +165,8 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="text-xl font-bold text-gray-900 mb-2">Location</h3>
-                      <p className="text-gray-600 mb-1">123 Photography Street</p>
-                      <p className="text-gray-600">Your City, State 12345</p>
+                      <p className="text-gray-600 mb-1">Sector 61</p>
+                      <p className="text-gray-600">Noida , Uttar Pradesh , India , 201301</p>
                     </div>
                   </div>
                 </div>
@@ -193,7 +193,7 @@ export default function Contact() {
                   For urgent bookings or same-day sessions, please call us directly.
                 </p>
                 <a
-                  href="tel:+15551234567"
+                  href="tel:+917488770476"
                   className="bg-yellow-400 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors inline-flex items-center"
                 >
                   <Phone className="mr-2 h-5 w-5" />

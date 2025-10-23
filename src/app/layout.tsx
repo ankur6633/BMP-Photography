@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SessionProvider from "@/components/SessionProvider";
 import ConditionalLayout from "@/components/ConditionalLayout";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,6 +20,9 @@ export const metadata: Metadata = {
   description: "Professional photography services specializing in portraits, events, and commercial photography. Book your session today.",
   keywords: "photography, portraits, events, commercial photography, professional photographer",
   authors: [{ name: "BMP Photography" }],
+  icons: {
+    icon: '/favicon.ico',
+  },
   openGraph: {
     title: "BMP Photography - Professional Photography Services",
     description: "Professional photography services specializing in portraits, events, and commercial photography.",
@@ -32,15 +36,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <SessionProvider>
-          <ConditionalLayout>
-            {children}
-          </ConditionalLayout>
-        </SessionProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <SessionProvider>
+            <ConditionalLayout>
+              {children}
+            </ConditionalLayout>
+          </SessionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

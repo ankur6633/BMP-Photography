@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Camera, Grid, List, ArrowRight } from 'lucide-react';
 
 export default function Gallery() {
@@ -43,40 +44,61 @@ export default function Gallery() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white overflow-hidden">
-        {/* Animated Background */}
+      <section className="relative min-h-[80vh] flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-purple-900 dark:to-slate-900 text-gray-900 dark:text-white overflow-hidden">
+        {/* Enhanced Animated Background */}
         <div className="absolute inset-0">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-r from-purple-500/30 to-pink-500/30 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-r from-blue-500/30 to-cyan-500/30 rounded-full blur-3xl animate-pulse delay-1000"></div>
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 rounded-full blur-3xl animate-pulse delay-500"></div>
         </div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="animate-fade-in-up">
-            <div className="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 mb-8">
-              <Camera className="h-5 w-5 mr-2 text-yellow-400" />
-              <span className="text-sm font-medium">Portfolio Gallery</span>
+            <div className="inline-flex items-center px-6 py-3 bg-white/80 backdrop-blur-md rounded-full border border-gray-200 mb-8 shadow-lg">
+              <Camera className="h-5 w-5 mr-2 text-yellow-600" />
+              <span className="text-sm font-medium text-gray-700">Portfolio Gallery</span>
             </div>
             
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-8 leading-tight">
-              <span className="block bg-gradient-to-r from-white via-yellow-200 to-white bg-clip-text text-transparent animate-gradient">
+            <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold mb-8 leading-tight">
+              <span className="block bg-gradient-to-r from-gray-900 via-gray-700 to-gray-900 bg-clip-text text-transparent animate-gradient">
                 Visual
               </span>
-              <span className="block bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-400 bg-clip-text text-transparent animate-gradient delay-300">
+              <span className="block bg-gradient-to-r from-yellow-600 via-orange-600 to-yellow-600 bg-clip-text text-transparent animate-gradient delay-300">
                 Stories
               </span>
             </h1>
             
-                <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed">
-                  Every image is a moment frozen in time, a story waiting to be told.
-                  <span className="text-yellow-400 font-semibold"> Explore our collection</span> of
-                  breathtaking photography that captures life&apos;s most precious moments.
-                </p>
+            <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-4xl mx-auto leading-relaxed">
+              Every image is a moment frozen in time, a story waiting to be told.
+              <span className="text-yellow-600 font-semibold"> Explore our collection</span> of
+              breathtaking photography that captures life&apos;s most precious moments.
+            </p>
+
+            {/* Gallery Stats */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+              <div className="text-center">
+                <div className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">500+</div>
+                <div className="text-sm text-gray-600">Photos</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">50+</div>
+                <div className="text-sm text-gray-600">Projects</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">10+</div>
+                <div className="text-sm text-gray-600">Categories</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">100%</div>
+                <div className="text-sm text-gray-600">Quality</div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Gallery Controls */}
-      <section className="py-8 bg-white border-b">
+      <section className="py-8 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
             {/* Category Filter */}
@@ -103,7 +125,7 @@ export default function Gallery() {
                 className={`p-3 rounded-xl transition-all duration-300 ${
                   viewMode === 'grid' 
                     ? 'bg-gradient-to-r from-yellow-400 to-orange-500 text-black shadow-lg' 
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:scale-105'
+                    : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 hover:scale-105'
                 }`}
               >
                 <Grid className="h-5 w-5" />
@@ -113,7 +135,7 @@ export default function Gallery() {
                 className={`p-3 rounded-xl transition-all duration-300 ${
                   viewMode === 'list' 
                     ? 'bg-gradient-to-r from-yellow-400 to-orange-500 text-black shadow-lg' 
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:scale-105'
+                    : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 hover:scale-105'
                 }`}
               >
                 <List className="h-5 w-5" />
@@ -129,8 +151,8 @@ export default function Gallery() {
           {filteredPhotos.length === 0 ? (
             <div className="text-center py-16">
               <Camera className="h-16 w-16 text-gray-300 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-gray-600 mb-2">No photos found</h3>
-              <p className="text-gray-500">Try selecting a different category to see more photos.</p>
+              <h3 className="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">No photos found</h3>
+              <p className="text-gray-500 dark:text-gray-400">Try selecting a different category to see more photos.</p>
             </div>
           ) : (
             <div className={
@@ -148,9 +170,11 @@ export default function Gallery() {
                   <div className={`relative overflow-hidden ${
                     viewMode === 'list' ? 'w-32 h-24' : 'aspect-square'
                   }`}>
-                    <img
+                    <Image
                       src={photo.url}
                       alt={photo.title}
+                      width={800}
+                      height={600}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;

@@ -3,7 +3,7 @@ import { Camera, Mail, Phone, MapPin, Facebook, Instagram, Twitter } from 'lucid
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-br from-slate-900 via-gray-900 to-black text-white relative overflow-hidden">
+        <footer className="bg-gradient-to-br from-slate-900 via-gray-900 to-black dark:from-gray-900 dark:via-gray-800 dark:to-black text-white relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0" style={{
@@ -31,15 +31,15 @@ export default function Footer() {
             <div className="space-y-4">
               <div className="flex items-center text-gray-300">
                 <Mail className="h-5 w-5 mr-3 text-yellow-400" />
-                <span>info@bmpphotography.com</span>
+                <span>s9.subo@gmail.com</span>
               </div>
               <div className="flex items-center text-gray-300">
                 <Phone className="h-5 w-5 mr-3 text-yellow-400" />
-                <span>+1 (555) 123-4567</span>
+                <span>+91 (748) 8770476</span>
               </div>
               <div className="flex items-center text-gray-300">
                 <MapPin className="h-5 w-5 mr-3 text-yellow-400" />
-                <span>Your City, State 12345</span>
+                <span>Noida , Uttar Pradesh , India , 201301</span>
               </div>
             </div>
           </div>
