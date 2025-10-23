@@ -20,29 +20,43 @@ export async function POST(request: NextRequest) {
     // Validate the request body
     const validatedData = contactSchema.parse(body);
     
-    // Connect to database
-    await connectDB();
+        // Connect to database and save booking
+        const db = await connectDB();
+        if (!db) {
+          throw new Error('Database connection failed');
+        }
+
+        // Create new booking
+        const booking = new Booking({
+          name: validatedData.name,
+          email: validatedData.email,
+          phone: validatedData.phone,
+          service: validatedData.service,
+          preferredDate: validatedData.date ? new Date(validatedData.date) : undefined,
+          message: validatedData.message,
+          status: 'pending',
+        });
+        
+        await booking.save();
+        const bookingId = booking._id;
+        console.log('✅ Booking saved to database:', bookingId);
     
-    // Create new booking
-    const booking = new Booking({
+    // Log the contact form submission (for demo purposes)
+    console.log('Contact form submission:', {
       name: validatedData.name,
       email: validatedData.email,
-      phone: validatedData.phone,
       service: validatedData.service,
-      preferredDate: validatedData.date ? new Date(validatedData.date) : undefined,
       message: validatedData.message,
-      status: 'pending',
+      timestamp: new Date().toISOString()
     });
     
-    await booking.save();
-    
     // In a real application, you would send an email notification here
-    // await sendEmailNotification(booking);
+    // await sendEmailNotification(validatedData);
     
     return NextResponse.json(
       { 
         message: 'Thank you for your inquiry! We will get back to you within 24 hours.',
-        bookingId: booking._id 
+        bookingId: bookingId || 'demo-mode'
       },
       { status: 201 }
     );
@@ -54,7 +68,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { 
           message: 'Validation error',
-          errors: error.errors 
+          errors: error.issues 
         },
         { status: 400 }
       );

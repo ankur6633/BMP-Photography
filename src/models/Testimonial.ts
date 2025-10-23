@@ -1,9 +1,9 @@
 import mongoose, { Document, Schema } from 'mongoose';
 
 export interface ITestimonial extends Document {
-  name: string;
-  email?: string;
-  content: string;
+  clientName: string;
+  clientTitle?: string;
+  quote: string;
   rating: number; // 1-5 stars
   service?: string;
   featured: boolean;
@@ -13,23 +13,22 @@ export interface ITestimonial extends Document {
 }
 
 const TestimonialSchema = new Schema<ITestimonial>({
-  name: {
+  clientName: {
     type: String,
-    required: [true, 'Name is required'],
+    required: [true, 'Client name is required'],
     trim: true,
-    maxlength: [100, 'Name cannot exceed 100 characters'],
+    maxlength: [100, 'Client name cannot exceed 100 characters'],
   },
-  email: {
+  clientTitle: {
     type: String,
     trim: true,
-    lowercase: true,
-    match: [/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/, 'Please enter a valid email'],
+    maxlength: [100, 'Client title cannot exceed 100 characters'],
   },
-  content: {
+  quote: {
     type: String,
-    required: [true, 'Testimonial content is required'],
+    required: [true, 'Quote is required'],
     trim: true,
-    maxlength: [500, 'Content cannot exceed 500 characters'],
+    maxlength: [1000, 'Quote cannot exceed 1000 characters'],
   },
   rating: {
     type: Number,

@@ -1,194 +1,111 @@
 # BMP Photography Website
 
-A modern, responsive photography website built with Next.js 14, featuring a public gallery, contact forms, and an admin panel for content management.
+A professional photography website built with Next.js 15, featuring a responsive design, admin panel, and media management system.
 
-## 🚀 Features
+## Features
 
-### Public Website
-- **Home Page**: Hero section, services overview, testimonials, and call-to-action
-- **About Page**: Company story, team information, and equipment details
-- **Gallery Page**: Categorized photo gallery with filtering and view modes
-- **Contact Page**: Inquiry form with service selection and date preferences
-- **Responsive Design**: Mobile-first approach with Tailwind CSS
+- **Responsive Design**: Mobile-first approach with world-class UI
+- **Admin Panel**: Complete CMS for managing bookings, testimonials, and media
+- **Media Management**: Photo and video upload with Cloudinary integration
+- **Contact Forms**: Professional inquiry and booking forms
+- **SEO Optimized**: Server-side rendering for better search engine visibility
 
-### Admin Panel
-- **Authentication**: Secure login with NextAuth.js
-- **Dashboard**: Overview of bookings, photos, and system status
-- **Gallery Management**: Add, edit, delete, and feature photos
-- **Booking Management**: View and manage client inquiries
-- **Protected Routes**: Secure admin-only access
+## Tech Stack
 
-### Technical Features
-- **Next.js 14**: App Router with server-side rendering
-- **TypeScript**: Full type safety throughout the application
-- **MongoDB**: Database with Mongoose ODM
-- **NextAuth.js**: Authentication and session management
-- **Tailwind CSS**: Modern, responsive styling
-- **Form Validation**: Zod schema validation
-- **API Routes**: RESTful API for data management
-
-## 🛠️ Tech Stack
-
-- **Frontend**: Next.js 14, React 19, TypeScript
-- **Styling**: Tailwind CSS
+- **Frontend**: Next.js 15, React 19, TypeScript
+- **Styling**: Tailwind CSS 4
 - **Database**: MongoDB with Mongoose
 - **Authentication**: NextAuth.js
-- **Form Handling**: React Hook Form with Zod validation
-- **Icons**: Lucide React
-- **Deployment**: Vercel (recommended)
+- **Media Storage**: Cloudinary
+- **Forms**: React Hook Form with Zod validation
 
-## 📦 Installation
+## Setup Instructions
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd bmp-photography
-   ```
+### 1. Environment Variables
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+Create a `.env.local` file in the root directory with the following variables:
 
-3. **Set up environment variables**
-   Create a `.env.local` file in the root directory:
-   ```env
-   # Database
-   MONGODB_URI=mongodb://localhost:27017/bmp-photography
-   
-   # NextAuth.js
-   NEXTAUTH_URL=http://localhost:3000
-   NEXTAUTH_SECRET=your-secret-key-here
-   
-   # Admin Credentials
-   ADMIN_EMAIL=admin@bmpphotography.com
-   ADMIN_PASSWORD=admin123
-   
-   # Cloudinary (Optional - for image uploads)
-   CLOUDINARY_CLOUD_NAME=your-cloud-name
-   CLOUDINARY_API_KEY=your-api-key
-   CLOUDINARY_API_SECRET=your-api-secret
-   ```
+```env
+# Database
+MONGODB_URI=mongodb://localhost:27017/bmp-photography
 
-4. **Set up MongoDB**
-   - Install MongoDB locally or use MongoDB Atlas
-   - Update the `MONGODB_URI` in your `.env.local` file
+# NextAuth
+NEXTAUTH_SECRET=your-secret-key-here
+NEXTAUTH_URL=http://localhost:3000
 
-5. **Run the development server**
+# Admin Credentials
+ADMIN_EMAIL=admin@bmpphotography.com
+ADMIN_PASSWORD=admin123
+
+# Cloudinary
+CLOUDINARY_CLOUD_NAME=your-cloud-name
+CLOUDINARY_API_KEY=your-api-key
+CLOUDINARY_API_SECRET=your-api-secret
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Run Development Server
+
 ```bash
 npm run dev
-   ```
+```
 
-6. **Open your browser**
-   Navigate to [http://localhost:3000](http://localhost:3000)
+### 4. Build for Production
 
-## 🔐 Admin Access
+```bash
+npm run build
+npm start
+```
 
-- **URL**: [http://localhost:3000/admin/login](http://localhost:3000/admin/login)
-- **Email**: admin@bmpphotography.com
-- **Password**: admin123
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 src/
 ├── app/                    # Next.js App Router
 │   ├── admin/             # Admin panel pages
-│   │   ├── dashboard/     # Admin dashboard
-│   │   ├── gallery/       # Gallery management
-│   │   ├── bookings/      # Booking management
-│   │   └── login/         # Admin login
 │   ├── api/               # API routes
-│   │   ├── auth/          # NextAuth.js routes
-│   │   └── contact/       # Contact form API
 │   ├── about/             # About page
-│   ├── gallery/           # Public gallery
 │   ├── contact/           # Contact page
+│   ├── gallery/           # Gallery page
 │   └── page.tsx           # Home page
 ├── components/            # Reusable components
-│   ├── Header.tsx         # Site header
-│   ├── Footer.tsx         # Site footer
-│   ├── AdminSidebar.tsx   # Admin navigation
-│   └── SessionProvider.tsx # Auth provider
-├── lib/                   # Utility libraries
-│   ├── db.ts              # Database connection
-│   └── auth.ts            # NextAuth configuration
+├── lib/                   # Utility functions
 ├── models/                # Database models
-│   ├── Photo.ts           # Photo schema
-│   ├── Video.ts           # Video schema
-│   ├── Booking.ts         # Booking schema
-│   └── Testimonial.ts     # Testimonial schema
-└── types/                 # TypeScript type definitions
+└── types/                 # TypeScript types
 ```
 
-## 🚀 Deployment
+## Admin Panel
 
-### Vercel (Recommended)
+Access the admin panel at `/admin` with the credentials specified in your environment variables.
 
-1. **Push to GitHub**
-   ```bash
-   git add .
-   git commit -m "Initial commit"
-   git push origin main
-   ```
+### Features:
+- Dashboard with statistics
+- Media management (photos/videos)
+- Booking management
+- Testimonial management
+- File upload system
 
-2. **Deploy to Vercel**
-   - Connect your GitHub repository to Vercel
-   - Add environment variables in Vercel dashboard
-   - Deploy automatically on push
+## Deployment
 
-### Environment Variables for Production
+The project is ready for deployment on Vercel, Netlify, or any other Next.js-compatible platform.
 
-```env
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/bmp-photography
-NEXTAUTH_URL=https://your-domain.com
-NEXTAUTH_SECRET=your-production-secret
-ADMIN_EMAIL=admin@yourdomain.com
-ADMIN_PASSWORD=your-secure-password
-```
+### Vercel Deployment:
+1. Connect your GitHub repository to Vercel
+2. Add environment variables in Vercel dashboard
+3. Deploy automatically on push
 
-## 🔧 Customization
+## Development
 
-### Adding New Pages
-1. Create a new folder in `src/app/`
-2. Add a `page.tsx` file
-3. Update navigation in `Header.tsx` and `Footer.tsx`
+- **Development**: `npm run dev`
+- **Build**: `npm run build`
+- **Start**: `npm start`
+- **Lint**: `npm run lint`
 
-### Modifying Styles
-- Edit Tailwind classes in components
-- Customize colors in `tailwind.config.js`
-- Add custom CSS in `globals.css`
+## License
 
-### Database Models
-- Add new models in `src/models/`
-- Update API routes in `src/app/api/`
-- Modify admin pages to manage new data
-
-## 📝 API Endpoints
-
-- `POST /api/contact` - Submit contact form
-- `GET /api/auth/[...nextauth]` - NextAuth.js endpoints
-- `GET /api/photos` - Get photos (future)
-- `POST /api/photos` - Add photo (future)
-- `PUT /api/photos/[id]` - Update photo (future)
-- `DELETE /api/photos/[id]` - Delete photo (future)
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-## 🆘 Support
-
-For support, email support@bmpphotography.com or create an issue in the repository.
-
----
-
-**Built with ❤️ using Next.js and Tailwind CSS**
+This project is private and proprietary.
